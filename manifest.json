@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "CarBuyer's Ally",
+  "version": "1.0.0",
+  "description": "Empower your car buying journey with price transparency, dealer ratings, and expert guidance",
+  "permissions": ["activeTab", "storage", "tabs"],
+  "host_permissions": [
+    "https://www.cars.com/*",
+    "https://www.autotrader.com/*",
+    "https://www.cargurus.com/*",
+    "https://www.carfax.com/*",
+    "https://www.kbb.com/*",
+    "https://*.craigslist.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.cars.com/*",
+        "https://www.autotrader.com/*",
+        "https://www.cargurus.com/*",
+        "https://www.carfax.com/*",
+        "https://www.kbb.com/*",
+        "https://*.craigslist.org/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar.html", "styles.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
